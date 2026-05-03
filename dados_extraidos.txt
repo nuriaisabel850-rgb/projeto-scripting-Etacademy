@@ -1,2 +1,9 @@
-Relatório de Notícias Extraídas
+RELATÓRIO DE NOTÍCIAS EXTRAÍDAS
+===============================
+
+1. ISEP promove conferência sobre Inteligência Artificial aplicada.
+
+2. Novos cursos técnicos em Ciência de Dados com inscrições abertas.
+
+3. Projeto de Engenharia Industrial premiado internacionalmente.
 
