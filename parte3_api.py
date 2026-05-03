@@ -1,23 +1,22 @@
 import requests
 
 def consulta_api():
-    print("--- A iniciar Consulta de API (IPMA) ---")
-    url = "https://api.ipma.pt/open-data/forecast/meteorology/cities/daily/1130600.json"
+    print("--- A iniciar Consulta de API (Open-Meteo) ---")
     
-    # Adicionamos um cabeçalho para o site nos reconhecer como um navegador
-    headers = {'User-Agent': 'Mozilla/5.0'}
+    # Coordenadas do Porto: latitude 41.15, longitude -8.61
+    url = "https://api.open-meteo.com/v1/forecast?latitude=41.15&longitude=-8.61&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto"
     
     try:
-        resposta = requests.get(url, headers=headers)
-        resposta.raise_for_status() # Verifica se a ligação correu bem
+        resposta = requests.get(url)
+        resposta.raise_for_status()
         
         dados = resposta.json()
-        hoje = dados['data'][0]
+        diario = dados['daily']
         
         print(f"\nPrevisão para o Porto (Hoje):")
-        print(f"Temperatura Mínima: {hoje['tMin']}°C")
-        print(f"Temperatura Máxima: {hoje['tMax']}°C")
-        print(f"Probabilidade de Chuva: {hoje['precipitaProb']}%")
+        print(f"Temperatura Mínima: {diario['temperature_2m_min'][0]}°C")
+        print(f"Temperatura Máxima: {diario['temperature_2m_max'][0]}°C")
+        print(f"Probabilidade de Chuva: {diario['precipitation_probability_max'][0]}%")
         print("\nSucesso! API consultada corretamente.")
         
     except Exception as e:
